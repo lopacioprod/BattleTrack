@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="es" data-tema="oscuro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BattleTrack</title>
+  <script>
+    (function () {
+      try {
+        const tema = localStorage.getItem('freestyle.tema');
+        if (tema === 'oscuro' || tema === 'claro') {
+          document.documentElement.setAttribute('data-tema', tema);
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="grid-bg" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <!-- Ajustes (esquina superior izquierda) -->
+      <div class="ajustes" id="ajustes">
+        <button class="ajustes-boton" id="btn-ajustes" type="button" aria-label="Ajustes" aria-haspopup="true" aria-expanded="false" aria-controls="menu-ajustes">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </button>
+        <div class="menu-ajustes" id="menu-ajustes" hidden>
+          <ul class="menu-caja">
+            <li>
+              <button type="button" id="ajuste-basedatos" class="menu-item">
+                <span>Base de datos</span>
+                <span class="menu-flecha">↗</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" id="btn-tema" class="menu-item" role="switch" aria-checked="true">
+                <span>Modo oscuro</span>
+                <span class="interruptor" aria-hidden="true"></span>
+              </button>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="topbar-marca">
+        <span class="pulso-vivo" aria-hidden="true"></span>
+        <span>BATTLETRACK</span>
+      </div>
+
+      <!-- Perfil y redes (esquina superior derecha) -->
+      <div class="perfil" id="perfil">
+        <button class="perfil-boton" id="btn-perfil" type="button" aria-label="Redes sociales de @lopacio.prod" aria-haspopup="true" aria-expanded="false" aria-controls="menu-perfil">
+          <span class="perfil-usuario">@lopacio.prod</span>
+          <img class="perfil-foto" src="imagenes/perfil.jpg" alt="" width="36" height="36">
+        </button>
+        <div class="menu-perfil" id="menu-perfil" hidden>
+          <ul class="menu-caja">
+            <li><a href="https://www.youtube.com/@Lopacio/" target="_blank" rel="noopener noreferrer"><span>YouTube</span><span class="menu-flecha">↗</span></a></li>
+            <li><a href="https://www.instagram.com/lopacio.prod" target="_blank" rel="noopener noreferrer"><span>Instagram</span><span class="menu-flecha">↗</span></a></li>
+            <li><a href="https://www.tiktok.com/@lopacio.prod" target="_blank" rel="noopener noreferrer"><span>TikTok</span><span class="menu-flecha">↗</span></a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- Configuración -->
+    <section id="pantalla-config">
+      <div class="hero-editorial">
+        <img
+          class="hero-imagen"
+          src="imagenes/Imagen-fondo.png"
+          alt="Batalla de freestyle sobre escenario"
+          loading="eager"
+        >
+        <div class="hero-overlay"></div>
+        <div class="hero-contenido">
+          <div class="hero-kicker">UNDERGROUND COMPETITION SYSTEM</div>
+          <h1>BATTLE<br><span>TRACK</span></h1>
+          <p>Brackets eliminatorios, ligas por jornadas y ranking de plazas en tiempo real.</p>
+        </div>
+      </div>
+
+      <div class="panel-config">
+        <fieldset class="grupo-config">
+          <legend class="etiqueta">01 // Formato de competición</legend>
+          <div class="fila-opciones">
+            <label class="opcion"><input type="radio" name="formato" value="torneo" checked><span>Torneo</span></label>
+            <label class="opcion"><input type="radio" name="formato" value="liga"><span>Liga</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="grupo-config">
+          <legend class="etiqueta">02 // Modalidad</legend>
+          <div class="fila-opciones">
+            <label class="opcion"><input type="radio" name="modalidad" value="individual" checked><span>Individual</span></label>
+            <label class="opcion"><input type="radio" name="modalidad" value="parejas"><span>Parejas</span></label>
+            <label class="opcion"><input type="radio" name="modalidad" value="trios"><span>Tríos</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="grupo-config" id="fila-equipos" hidden>
+          <legend class="etiqueta">03 // Formación de equipos</legend>
+          <div class="fila-opciones">
+            <label class="opcion"><input type="radio" name="equipos" value="manual" checked><span>Manual</span></label>
+            <label class="opcion"><input type="radio" name="equipos" value="azar"><span>Al azar</span></label>
+            <label class="opcion"><input type="radio" name="equipos" value="mancos"><span>Equilibrado</span></label>
+          </div>
+        </fieldset>
+        <p class="ayuda" id="ayuda-equipos" hidden></p>
+
+        <fieldset class="grupo-config" id="fila-repesca">
+          <legend class="etiqueta">03 // Sistema de repesca</legend>
+          <div class="fila-opciones">
+            <label class="opcion"><input type="radio" name="repesca" value="no" checked><span>Eliminación directa</span></label>
+            <label class="opcion"><input type="radio" name="repesca" value="si"><span>Con repesca</span></label>
+          </div>
+        </fieldset>
+        <p class="ayuda" id="ayuda-repesca"></p>
+
+        <div id="fila-jornadas" class="bloque-jornadas" hidden>
+          <label class="etiqueta" for="num-jornadas">03 // Número de jornadas</label>
+          <input type="number" id="num-jornadas" min="1" max="30" value="3" inputmode="numeric">
+          <p class="ayuda">Todos contra todos. Si hay más jornadas que rivales, los cruces se repiten.</p>
+        </div>
+      </div>
+
+      <p class="error" id="error-config" role="alert"></p>
+      <button class="boton grande" id="btn-config" type="button">Configurar participantes →</button>
+    </section>
+
+    <!-- Nombres -->
+    <section id="pantalla-nombres" hidden>
+      <div class="cabecera-vista">
+        <span class="kicker">ROSTER // INSCRIPCIÓN</span>
+        <h2 id="titulo-nombres">Freestylers</h2>
+        <p class="texto" id="texto-nombres"></p>
+      </div>
+      <div id="lista-nombres"></div>
+      <button class="boton secundario mas" id="btn-mas" type="button" aria-label="Añadir otro">+ Añadir casilla</button>
+      <p class="error" id="error-nombres" role="alert"></p>
+      <button class="boton grande" id="btn-crear" type="button">Crear torneo</button>
+      <button class="boton secundario" id="btn-volver" type="button">← Volver</button>
+      <button class="enlace" id="btn-borrar-historial" type="button" hidden>Borrar historial de nombres</button>
+    </section>
+
+    <!-- Equipos sorteados -->
+    <section id="pantalla-equipos" hidden>
+      <div class="cabecera-vista">
+        <span class="kicker">DRAFT // ALINEACIONES</span>
+        <h2 id="titulo-equipos">Equipos</h2>
+        <p class="texto" id="texto-equipos"></p>
+      </div>
+      <ul id="lista-equipos"></ul>
+      <button class="boton grande" id="btn-empezar" type="button">Iniciar competición →</button>
+      <button class="boton secundario" id="btn-sortear" type="button">↻ Volver a sortear</button>
+      <button class="boton secundario" id="btn-volver-equipos" type="button">← Cambiar nombres</button>
+    </section>
+
+    <!-- Torneo -->
+    <section id="pantalla-torneo" hidden>
+      <div class="cabecera-vista">
+        <span class="kicker">KNOCKOUT // FASE ACTIVA</span>
+        <h2 id="titulo-fase"></h2>
+        <p class="texto mono-info" id="progreso"></p>
+      </div>
+      <ul id="lista-combates"></ul>
+      <button class="boton grande" id="btn-pasar" type="button">Avanzar de ronda →</button>
+      <div class="caja-ganador" id="caja-ganador" hidden>
+        <span class="ganador-badge">CHAMPION // TORNEO</span>
+        <p class="ganador-titulo">¡Ganador!</p>
+        <p class="ganador-nombre" id="nombre-ganador"></p>
+        <p class="ganador-miembros" id="miembros-ganador"></p>
+        <button class="boton" id="btn-nuevo" type="button">Nueva competición</button>
+      </div>
+    </section>
+
+    <!-- Liga: jornada -->
+    <section id="pantalla-liga" hidden>
+      <div class="cabecera-vista">
+        <span class="kicker">LEAGUE // MATCHDAY</span>
+        <h2 id="titulo-liga"></h2>
+        <p class="texto mono-info" id="progreso-liga"></p>
+      </div>
+      <ul id="lista-liga"></ul>
+      <button class="boton grande" id="btn-puntos" type="button">Ver clasificación →</button>
+    </section>
+
+    <!-- Liga: puntuación -->
+    <section id="pantalla-puntos" hidden>
+      <div class="cabecera-vista">
+        <span class="kicker">STANDINGS // TABLA OFICIAL</span>
+        <h2 id="titulo-puntos"></h2>
+      </div>
+      <div class="tarjeta-tabla">
+        <table class="tabla">
+          <thead>
+            <tr>
+              <th class="num">#</th>
+              <th>Freestyler</th>
+              <th class="num">Jor.</th>
+              <th class="num">PTS</th>
+            </tr>
+          </thead>
+          <tbody id="cuerpo-tabla"></tbody>
+        </table>
+      </div>
+      <div class="caja-ganador" id="caja-campeon" hidden>
+        <span class="ganador-badge">CHAMPION // LIGA</span>
+        <p class="ganador-titulo" id="titulo-campeon">¡Ganador!</p>
+        <p class="ganador-nombre" id="nombre-campeon"></p>
+        <p class="ganador-miembros" id="miembros-campeon"></p>
+        <button class="boton" id="btn-nuevo-liga" type="button">Nueva competición</button>
+      </div>
+      <button class="boton grande" id="btn-siguiente" type="button">Siguiente jornada →</button>
+      <button class="boton secundario" id="btn-revisar" type="button">← Revisar jornada</button>
+    </section>
+
+    <!-- Base de datos de Freestylers -->
+    <section id="pantalla-basedatos" hidden>
+      <div class="banner-bd">
+        <img
+          src="https://images.unsplash.com/photo-1571330735066-03aaa9429d89?auto=format&fit=crop&w=1000&q=80"
+          alt="Cultura hip-hop y micrófono"
+          loading="lazy"
+        >
+        <div class="banner-bd-overlay"></div>
+        <div class="banner-bd-texto">
+          <span class="kicker">SCOUTING & ROSTER</span>
+          <h2>Base de datos</h2>
+          <p class="mono-info" id="resumen-bd">0 freestylers guardados</p>
+        </div>
+      </div>
+
+      <button class="boton grande" id="btn-nuevo-freestyler" type="button">+ Registrar freestyler</button>
+
+      <div class="panel-filtros">
+        <input type="search" id="filtro-nombre" placeholder="Buscar por AKA o nombre..." aria-label="Buscar freestyler por nombre">
+        <div class="fila-filtros">
+          <select id="filtro-estilo" aria-label="Filtrar por estilo"></select>
+          <select id="filtro-plaza" aria-label="Filtrar por parque"></select>
+          <select id="filtro-orden" aria-label="Ordenar por">
+            <option value="az">A → Z</option>
+            <option value="za">Z → A</option>
+            <option value="recientes">Recientes</option>
+          </select>
+        </div>
+      </div>
+
+      <ul id="lista-freestylers" class="lista-bd"></ul>
+
+      <button class="boton secundario" id="btn-volver-bd" type="button">← Volver al inicio</button>
+    </section>
+
+    <!-- Crear / Editar Freestyler -->
+    <section id="pantalla-freestyler" hidden>
+      <div class="cabecera-vista">
+        <span class="kicker">PERFIL // FICHA TÉCNICA</span>
+        <h2 id="titulo-freestyler">Nuevo freestyler</h2>
+      </div>
+
+      <!-- Foto arriba del todo -->
+      <div class="bloque-foto">
+        <label class="selector-foto" for="archivo-foto">
+          <img id="foto-vista" src="" alt="Vista previa" hidden>
+          <span id="foto-vacia" class="foto-placeholder">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+              <circle cx="12" cy="13" r="4"></circle>
+            </svg>
+          </span>
+        </label>
+        <input type="file" id="archivo-foto" accept="image/*" hidden>
+        <div class="acciones-foto">
+          <label for="archivo-foto" class="enlace-accion" id="texto-foto">Subir foto</label>
+          <button type="button" class="enlace-accion peligro" id="btn-quitar-foto" hidden>Quitar foto</button>
+        </div>
+      </div>
+
+      <div class="campo-form">
+        <label class="etiqueta" for="campo-nombre-fs">AKA / Nombre (obligatorio)</label>
+        <input type="text" id="campo-nombre-fs" maxlength="30" placeholder="Ej. Chuty, Gazir, Aczino..." autocomplete="off">
+      </div>
+
+      <div class="campo-form">
+        <span class="etiqueta">Estilo predominante</span>
+        <div class="chips-contenedor" id="chips-estilo" role="group" aria-label="Estilo del freestyler"></div>
+      </div>
+
+      <div class="campo-form">
+        <label class="etiqueta" for="campo-plaza">Parque / Plaza de origen</label>
+        <select id="campo-plaza"></select>
+        <input type="text" id="campo-plaza-nueva" maxlength="35" placeholder="Nombre del nuevo parque..." hidden>
+      </div>
+
+      <p class="error" id="error-freestyler" role="alert"></p>
+
+      <button class="boton grande" id="btn-guardar-fs" type="button">Guardar ficha</button>
+      <button class="boton secundario" id="btn-cancelar-fs" type="button">Cancelar</button>
+      <button class="enlace peligro" id="btn-eliminar-fs" type="button" hidden>Eliminar freestyler</button>
+    </section>
+
+  </main>
+
+  <!-- Subventana de réplica -->
+  <div class="fondo-modal" id="modal-replica" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="titulo-modal">
+      <span class="kicker">DESEMPATE // OVERTIME</span>
+      <h2 id="titulo-modal">Réplica</h2>
+      <p class="texto">Selecciona al ganador de la ronda extra</p>
+      <button class="boton" id="replica-a" type="button"></button>
+      <button class="boton" id="replica-b" type="button"></button>
+      <button class="boton secundario" id="replica-cancelar" type="button">Cancelar</button>
+    </div>
+  </div>
+
+  <script src="logica.js"></script>
+  <script src="app.js"></script>
+  <script src="freestylers.js"></script>
+</body>
+</html>
