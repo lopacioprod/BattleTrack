@@ -192,7 +192,7 @@ h2 {
 }
 
 .ayuda {
-  margin: -8px 0 20px;
+  margin: 12px 0 20px;
   font-size: 0.86rem;
   color: var(--text-secondary);
 }
@@ -442,6 +442,11 @@ h2 {
 }
 
 .grupo-config:last-of-type {
+  margin-bottom: 0;
+}
+
+/* Con ayuda debajo, el hueco lo marca la propia ayuda */
+#fila-equipos {
   margin-bottom: 0;
 }
 
@@ -1044,20 +1049,100 @@ input.repetido {
 .fs-fila {
   display: flex;
   align-items: center;
+  gap: 10px;
+  padding: 10px 12px 10px 16px;
+  transition: background-color 0.15s ease;
+}
+
+.fs-fila:hover {
+  background: var(--surface-elevated);
+}
+
+.fs-principal {
+  display: flex;
+  align-items: center;
   gap: 14px;
-  width: 100%;
-  padding: 14px 16px;
+  flex: 1;
+  min-width: 0;
+  padding: 4px 0;
   font: inherit;
   text-align: left;
   color: var(--text);
   background: none;
   border: 0;
   cursor: pointer;
-  transition: background-color 0.15s ease;
 }
 
-.fs-fila:hover {
-  background: var(--surface-elevated);
+.fs-acciones {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+}
+
+.fs-icono {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  color: var(--text-secondary);
+  background: var(--bg);
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.fs-icono:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.fs-icono.peligro:hover {
+  color: var(--danger);
+  border-color: var(--danger);
+}
+
+.fs-mini {
+  padding: 9px 12px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  background: var(--bg);
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.fs-mini.peligro {
+  color: #101010;
+  background: var(--danger);
+  border-color: var(--danger);
+}
+
+[data-tema="claro"] .fs-mini.peligro {
+  color: #FFFFFF;
+}
+
+.fs-principal:focus-visible,
+.fs-icono:focus-visible,
+.fs-mini:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Al pedir confirmación, los botones pasan debajo para que quepan en móvil */
+.fs-fila.confirmando {
+  flex-wrap: wrap;
+}
+
+.fs-fila.confirmando .fs-acciones {
+  width: 100%;
+  justify-content: flex-end;
 }
 
 .fs-avatar {

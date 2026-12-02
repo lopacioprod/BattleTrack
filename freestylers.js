@@ -101,23 +101,69 @@
     if (filtroPlaza.value !== plazaElegida) filtroPlaza.value = '';
   }
 
-  function crearFila(f) {
-    const li = document.createElement('li');
+  const ICONO_EDITAR = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"></path></svg>';
+  const ICONO_BORRAR = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path><path d="M10 11v6M14 11v6"></path><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"></path></svg>';
+
+  function crearBoton(clase, etiqueta, contenido, esHtml) {
     const boton = document.createElement('button');
     boton.type = 'button';
-    boton.className = 'fs-fila';
+    boton.className = clase;
+    if (etiqueta) boton.setAttribute('aria-label', etiqueta);
+    if (esHtml) boton.innerHTML = contenido;
+    else boton.textContent = contenido;
+    return boton;
+  }
+
+  // Elimina un freestyler directamente desde la lista
+  function eliminarDesdeLista(id) {
+    const nuevaLista = freestylers.filter(function (x) { return x.id !== id; });
+    if (!guardarLista(CLAVE_FREESTYLERS, nuevaLista)) {
+      $('resumen-bd').textContent = 'No se ha podido eliminar: el navegador bloquea el almacenamiento.';
+      return;
+    }
+    freestylers = nuevaLista;
+    renderBaseDatos();
+  }
+
+  // Botones de cada fila: editar, eliminar y, al eliminar, confirmación
+  function dibujarAcciones(f, fila, acciones, confirmando) {
+    acciones.innerHTML = '';
+    fila.classList.toggle('confirmando', confirmando);
+    if (confirmando) {
+      const cancelar = crearBoton('fs-mini', '', 'Cancelar', false);
+      const borrar = crearBoton('fs-mini peligro', 'Confirmar: eliminar a ' + f.nombre, 'Eliminar', false);
+      cancelar.addEventListener('click', function () { dibujarAcciones(f, fila, acciones, false); });
+      borrar.addEventListener('click', function () { eliminarDesdeLista(f.id); });
+      acciones.append(cancelar, borrar);
+      return;
+    }
+    const editar = crearBoton('fs-icono', 'Editar a ' + f.nombre, ICONO_EDITAR, true);
+    const borrar = crearBoton('fs-icono peligro', 'Eliminar a ' + f.nombre, ICONO_BORRAR, true);
+    editar.title = 'Editar';
+    borrar.title = 'Eliminar';
+    editar.addEventListener('click', function () { abrirFormulario(f.id); });
+    borrar.addEventListener('click', function () { dibujarAcciones(f, fila, acciones, true); });
+    acciones.append(editar, borrar);
+  }
+
+  function crearFila(f) {
+    const li = document.createElement('li');
+    li.className = 'fs-fila';
+
+    // Zona principal: al tocarla se abre la ficha para editarla
+    const principal = crearBoton('fs-principal', 'Abrir la ficha de ' + f.nombre, '', false);
 
     if (f.foto) {
       const img = document.createElement('img');
       img.className = 'fs-avatar';
       img.src = f.foto;
       img.alt = '';
-      boton.appendChild(img);
+      principal.appendChild(img);
     } else {
       const inicial = document.createElement('span');
       inicial.className = 'fs-avatar';
       inicial.textContent = f.nombre.charAt(0).toUpperCase();
-      boton.appendChild(inicial);
+      principal.appendChild(inicial);
     }
 
     const info = document.createElement('span');
@@ -144,9 +190,14 @@
       }
       info.appendChild(etiquetas);
     }
-    boton.appendChild(info);
-    boton.addEventListener('click', function () { abrirFormulario(f.id); });
-    li.appendChild(boton);
+    principal.appendChild(info);
+    principal.addEventListener('click', function () { abrirFormulario(f.id); });
+    li.appendChild(principal);
+
+    const acciones = document.createElement('div');
+    acciones.className = 'fs-acciones';
+    li.appendChild(acciones);
+    dibujarAcciones(f, li, acciones, false);
     return li;
   }
 
